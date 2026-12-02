@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-ink: #130f1e;
+  --color-ink-soft: #1d1730;
+  --color-cream: #f5f3ee;
+  --color-brand: #7c3fe4;
+  --color-brand-dark: #6a35c9;
+  --color-sun: #ffc84a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ink font-sans text-white antialiased; }
+  h1, h2, h3 { letter-spacing: -0.04em; }
+  :focus-visible { outline: 2px solid var(--color-sun); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@theme {
+  --animate-marquee: marquee 25s linear infinite;
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
